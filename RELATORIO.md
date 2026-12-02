@@ -1,64 +1,52 @@
 # Relatório
 
-> [!CAUTION]
->
-> - Você <ins>**não**</ins> **pode utilizar ferramentas de IA para escrever este relatório**.
-
 ## Identificação
 
-- **Nome**: <mark>`<preencher>`</mark>
-- **Cartão UFRGS:** <mark>`<preencher>`</mark>
+- **Nome**: Eric Peracchi Pisoni
+- **Cartão UFRGS:** 00318500
 
 ## Dados utilizados
 
-> [!IMPORTANT]
->
-> - Os dados utilizados devem ser informados como **links** para as fontes originais.
-> - Se houver mais de um conjunto de dados, liste todos separadamente.
-> - Para cada conjunto de dados, inclua também uma **descrição curta** explicando os dados.
-
-1. **Dataset 1**: <mark>`<link>`</mark>
-    * **Descrição curta**: <mark>`<preencher>`</mark>
-2. **Dataset 2**: <mark>`<link>`</mark>
-    * **Descrição curta**: <mark>`<preencher>`</mark>
-3. ...
+1. **Dataset Acidentes de Trânsito - EPTC**: https://dadosabertos.poa.br/dataset/acidentes-de-transito-acidentes
+    * **Descrição curta**: Registro de acidentes no município de Porto Alegre, tipificados de acordo com existência ou não de pessoas feridas e vítimas fatais decorrentes do acidente de trânsito.
+2. **Malha municipal - IBGE**: https://servicodados.ibge.gov.br/api/v3/malhas/municipios/4314902
+    * **Descrição curta**: Contorno oficial de Porto Alegre.
 
 ## Código-fonte da visualização
 
-> [!IMPORTANT]
->
-> - Indique abaixo onde está, dentro deste repositório, o código-fonte usado para gerar a visualização.
-
-- **Arquivo principal**: <mark>`<preencher>`</mark>
-- **Arquivos complementares (se houver)**: <mark>`<preencher>`</mark>
+- **Arquivo principal**: src/mapa_hexagonos_poa.py
+- **Arquivos complementares (se houver)**: dataset/porto_alegre_ibge.geojson
 
 ## Imagem da visualização gerada
 
-> [!IMPORTANT]
->
-> - Insira aqui uma imagem da visualização criada por você. Troque `imagem-da-visualizacao.png` pelo caminho correto do arquivo no repositório. 
-> - Se você criou alguma visualização interativa, então descreva aqui como acessá-la. Por exemplo, se for uma página HTML, coloque o link, ou se for uma visualização 3D, descreva como compilar e executar o código. 
-
-<mark>`<preencher abaixo>`</mark>
-
-![Visualização resultante](imagem-da-visualizacao.png)
+![Visualização resultante](vis_mapa_hexagonos_poa.svg)
 
 ## Descrição da visualização
 
 ### Legenda (*caption*)
 
-> [!IMPORTANT]
->
-> - Escreva um texto curto explicando como interpretar a visualização. Descreva os elementos visuais, eixos, cores, símbolos ou interações relevantes.
-> - Este texto seria a legenda (*caption*) que acompanharia a figura em uma publicação, por exemplo.
+**Mapas de hexágonos**:
+- **Painel A**: Volume de acidentes por região geográfica.
+    O tom da cor azul dos hexágonos representa o total de ocorrências naquela região (hexágono de ~1.1 km de largura).
+    Quanto mais forte a cor, maior o número de acidentes.
+- **Painel B**: Taxa de gravidade por região geográfica. O tom da cor do hexágono representa
+    a proporção de acidentes com feridos graves ou fatalidades. Quanto mais vermelho, maior a proporção,
+    ou seja, mais acidentes tiveram feridos graves ou óbitos em relação às regiões com hexágonos mais claros.
 
-<mark>`<preencher>`</mark>
+Apenas ocorrências georreferenciadas foram inclusas (cerca de 7000 registros não têm coordenadas associadas).
+
+**Gráficos de barras**:
+- **Painel C**: Três gráficos de barras que mostram o número total de acidentes, a taxa de gravidade e a letalidade das quatro regiões de Porto Alegre, ordenados da maior para a menor taxa de gravidade.
 
 ### Conclusão demonstrada pela visualização
 
-> [!IMPORTANT]
->
-> - Escreva uma conclusão curta sobre os dados com base na visualização.
-> - Explique qual insight, padrão ou tendência pode ser observado.
+Os mapas de hexágonos mostram que a região do Centro e arredores concentram a maior densidade
+de ocorrências por hexágono, mas a maior letalidade em acidentes encontra-se nas vias arteriais.
+Apesar da baixa densidade de acidentes por hexágono, a zona Sul apresenta mais que o dobro da taxa de mortalidade do Centro.
 
-<mark>`<preencher>`</mark>
+Isso indica que apesar do Centro concentrar um maior número de acidentes em uma região menor, a maioria são ocorrências levels, sem vítimas com ferimentos graves ou fatalidades.
+Como o Centro é uma região altamente povoada, com muitos pedestres e ruas estreitas, o trânsito de veículos costuma ser feito em velocidade reduzida, o que resulta em ocorrências mais leves.
+
+Já na zona Sul, o trânsito se encontra majoritariamente em avenidas com velocidade mais elevada. Apesar de apresentar mais acidentes no total quando comparado com o Centro,
+os acidentes não se concentram em uma região pequena, mas sim nas avenidas principais que ligam ao resto da cidade.
+Por conta da velocidade maior, a chance de um acidente resultar em vítimas gravemente feridas ou fatalidades aumenta drasticamente.
